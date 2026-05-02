@@ -1,0 +1,113 @@
+# ============================================
+# 🔐 ARQUIVOS SENSÍVEIS - NUNCA COMMITAR!
+# ============================================
+
+# Variáveis de ambiente (contém tokens e senhas!)
+.env
+.env.local
+.env.production
+.env.development
+
+# Credenciais do Git
+.git-credentials
+
+# ============================================
+# 🐳 DOCKER
+# ============================================
+
+# Não commitar volumes locais
+/volumes/
+/data/
+
+# ============================================
+# 📝 LOGS
+# ============================================
+
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ============================================
+# 🗂️ SISTEMA OPERACIONAL
+# ============================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+.directory
+
+# ============================================
+# 💻 IDEs e EDITORES
+# ============================================
+
+# VSCode
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json.example
+
+# JetBrains (WebStorm, IntelliJ, etc)
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# ============================================
+# 📦 DEPENDÊNCIAS
+# ============================================
+
+node_modules/
+npm-debug.log
+package-lock.json
+yarn.lock
+
+# ============================================
+# 🔧 TEMPORÁRIOS
+# ============================================
+
+*.tmp
+*.temp
+*.swp
+*.swo
+*.bak
+*.cache
+
+# ============================================
+# ⚙️ CONFIGURAÇÕES LOCAIS
+# ============================================
+
+# Configurações locais do OpenCode
+.opencode/
+opencode.local.json
+
+# Claude Code (configurações locais)
+.claude/
+
+# Backups
+*.backup
+backup/
+backups/
+
+# ============================================
+# 📝 NOTAS
+# ============================================
+# Este .gitignore protege informações sensíveis.
+# NUNCA remova .env desta lista!
+# Se acidentalmente commitou .env, veja:
+# https://help.github.com/articles/removing-sensitive-data-from-a-repository/

@@ -1,0 +1,51 @@
+name: opencode-production  # Isso isola o projeto de qualquer Penpot
+
+services:
+  opencode-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: opencode-server-instance
+    working_dir: /app
+    ports:
+      - "4096:4096"
+    environment:
+      OPENCODE_SERVER_PASSWORD: ${OPENCODE_SERVER_PASSWORD}
+      GITHUB_USERNAME: ${GITHUB_USERNAME}
+      GITHUB_TOKEN: ${GITHUB_TOKEN}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+    volumes:
+      - opencode-data:/root/.local/share/opencode
+      - opencode-workspace:/app/workspace
+    # Configurar credenciais do GitHub e iniciar servidor
+    command: >
+      sh -c "
+        git config --global credential.helper store &&
+        echo \"https://${GITHUB_USERNAME}:${GITHUB_TOKEN}@github.com\" > /root/.git-credentials &&
+        git config --global user.name \"${GITHUB_USERNAME}\" &&
+        git config --global user.email \"${GITHUB_USERNAME}@users.noreply.github.com\" &&
+        mkdir -p /root/.config/opencode &&
+        echo 'Starting OpenCode server...' &&
+        exec opencode serve --port 4096 --hostname 0.0.0.0
+      "
+    restart: unless-stopped
+
+  opencode-bot:
+    image: node:20-slim
+    container_name: opencode-bot-instance
+    working_dir: /root/.config/opencode-telegram-bot
+    depends_on:
+      - opencode-server
+    volumes:
+      - ./.env:/root/.config/opencode-telegram-bot/.env
+    env_file:
+      - .env
+    command: >
+      sh -c "npx -y @grinev/opencode-telegram-bot"
+    restart: unless-stopped
+
+volumes:
+  opencode-data:
+  opencode-workspace:
