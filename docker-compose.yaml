@@ -19,6 +19,7 @@ services:
     volumes:
       - opencode-data:/root/.local/share/opencode
       - opencode-workspace:/app/workspace
+      - ./opencode.json:/root/.config/opencode/opencode.json
     # Configurar credenciais do GitHub e iniciar servidor
     command: >
       sh -c "
